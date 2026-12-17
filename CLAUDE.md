@@ -7,7 +7,7 @@ Brijesh Soni's personal résumé site. It is static, with no build step, linter 
 - **brijeshsoni.com**: the Docker/nginx container below.
 - **https://ibrijeshsoni.github.io/resume/**: GitHub Pages for this repo (`origin` is `github.com/ibrijeshsoni/resume`). Changes appear there only after they are pushed.
 
-Branches: `master` has the original sidebar-and-tabs design. `newResumeUI` is a one-page redesign modelled on Hugo Profile (https://hugo-profile.netlify.app/, MIT licence; credited in the footer). It is rewritten as plain HTML/CSS/JS, not Hugo, so there is still no build step. The rest of this file describes `newResumeUI`.
+The design is a one-page layout modelled on Hugo Profile (https://hugo-profile.netlify.app/, MIT licence). It was built on the `newResumeUI` branch and merged into `master`. It is written from scratch in plain HTML/CSS/JS, not Hugo, so there is still no build step. No Hugo Profile code is copied, so the MIT licence needs no visible credit; the user had the footer credit removed, and the header comment in `resume-style.css` names the source.
 
 ## Files
 

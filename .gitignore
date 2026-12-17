@@ -6,3 +6,7 @@ old-files
 # Only the linked résumé PDF is published
 pdf/*
 !pdf/Brijesh_Soni_Application_Architect_Resume.pdf
+
+# Local AI tool data (claude-flow / ruflo), never commit or publish
+.claude-flow/
+.swarm/

@@ -9,3 +9,7 @@ pdf/*
 
 # Research notes, not part of the site
 new UI-UX.html
+
+# Local AI tool data (claude-flow / ruflo), never commit or publish
+.claude-flow/
+.swarm/
