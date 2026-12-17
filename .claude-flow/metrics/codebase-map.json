@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-17T11:31:23.739Z",
+  "projectRoot": "/home/brijesh-soni/Apps/resume",
+  "structure": {
+    "hasPackageJson": false,
+    "hasTsConfig": false,
+    "hasClaudeConfig": false,
+    "hasClaudeFlow": true
+  },
+  "scannedAt": 1797507083739
+}
