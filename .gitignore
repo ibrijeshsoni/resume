@@ -3,3 +3,6 @@ index_old.html
 Old-Site
 files (1)
 old-files
+# Only the linked résumé PDF is published
+pdf/*
+!pdf/Brijesh_Soni_Application_Architect_Resume.pdf

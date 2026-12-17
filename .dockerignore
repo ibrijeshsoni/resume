@@ -2,3 +2,10 @@
 .gitignore
 Old-Site
 old-files
+
+# Only the linked résumé PDF is published
+pdf/*
+!pdf/Brijesh_Soni_Application_Architect_Resume.pdf
+
+# Research notes, not part of the site
+new UI-UX.html

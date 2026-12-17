@@ -5,7 +5,7 @@
  *  1. TAB SWITCHING  — nav clicks show one section at a time
  *  2. EXPORT PDF     — temporarily reveals ALL tabs, captures live layout,
  *                      then restores the previously active tab
- *  3. THEME SWITCHER — 6 colour themes, persisted in localStorage
+ *  3. THEME SWITCHER — icon button cycles 6 colour themes, persisted in localStorage
  *  4. DARK / LIGHT   — mode toggle, persisted in localStorage
  *  5. BACK TO TOP    — appears after scrolling 300 px
  */
@@ -21,11 +21,20 @@
   const LS_MODE = 'resume_mode';
   const LS_TAB = 'resume_tab';
 
+  /* ── Theme lock on the GitHub Pages copy ───────────
+     At https://ibrijeshsoni.github.io/resume/ the colour is always
+     Slate and the Theme button is hidden. Dark/light mode still works.
+     Other addresses (brijeshsoni.com, local preview) are unaffected. */
+  const THEME_LOCKED =
+    location.hostname === 'ibrijeshsoni.github.io' &&
+    /^\/resume(\/|$)/.test(location.pathname);
+  if (THEME_LOCKED) ROOT.setAttribute('data-theme-locked', '');
+
   /* ── Track active tab ─────────────────────────────── */
   let activeTab = localStorage.getItem(LS_TAB) || 'experience';
 
   /* ── Apply theme & mode before first paint ─────────── */
-  const savedTheme = localStorage.getItem(LS_THEME) || 'navy';
+  const savedTheme = THEME_LOCKED ? 'slate' : (localStorage.getItem(LS_THEME) || 'navy');
   const savedMode = localStorage.getItem(LS_MODE) ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
@@ -35,7 +44,7 @@
   /* ── DOM ready ──────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', function () {
 
-    syncSwatches(savedTheme);
+    syncThemeButton(savedTheme);
     syncModeButton(savedMode);
 
     /* ── 1. TAB SWITCHING ───────────────────────────── */
@@ -54,15 +63,17 @@
       });
     });
 
-    /* ── 2. THEME SWATCHES ──────────────────────────── */
-    document.querySelectorAll('.swatch').forEach(function (el) {
-      el.addEventListener('click', function () {
-        const theme = el.getAttribute('data-theme');
-        applyTheme(theme);
-        syncSwatches(theme);
-        localStorage.setItem(LS_THEME, theme);
+    /* ── 2. THEME BUTTON (each click = next theme) ──── */
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn && !THEME_LOCKED) {
+      themeBtn.addEventListener('click', function () {
+        const current = ROOT.getAttribute('data-theme');
+        const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+        applyTheme(next);
+        syncThemeButton(next);
+        localStorage.setItem(LS_THEME, next);
       });
-    });
+    }
 
     /* ── 3. MODE TOGGLE ─────────────────────────────── */
     const modeBtn = document.getElementById('mode-toggle');
@@ -137,82 +148,29 @@
   }
 
   /* ============================================================
-     EXPORT PDF
-     1. Remember which tab is active
-     2. Temporarily show ALL tab panels (CSS handles this via
-        body.pdf-export-mode  overriding  .tab-hidden)
-     3. Add pdf-export-mode → hides toolbar / nav / back-to-top
-     4. Wait for browser repaint (double rAF)
-     5. html2pdf captures #resume-main (the live .shadowBox)
-     6. Remove pdf-export-mode → restore previous tab
+     EXPORT PDF  (the "Export to PDF" button)
+     Opens the browser's print dialog ("Save as PDF") for the page
+     itself, with every tab shown. The print CSS (@page margin: 0)
+     keeps the browser's header/footer (title, date, URL/IP) off
+     the pages.
+     The prepared PDF file is downloaded by the separate
+     "Download PDF" link (#btn-download) in index.html.
   ============================================================ */
   window.exportPDF = function () {
-    const resumeEl = document.getElementById('resume-main');
-    const exportBtn = document.getElementById('btn-export');
+    const originalTitle = document.title;
+    const tabToRestore = activeTab;
 
-    /* Fallback: browser print */
-    if (typeof html2pdf === 'undefined' || !resumeEl) {
-      const t = document.title;
-      document.title = 'Brijesh_Soni_Resume';
-      window.print();
-      document.title = t;
-      return;
+    function restore() {
+      window.removeEventListener('afterprint', restore);
+      document.body.classList.remove('pdf-export-mode');
+      document.title = originalTitle;
+      activateTab(tabToRestore, false);
     }
 
-    /* Lock button */
-    if (exportBtn) {
-      exportBtn.classList.add('exporting');
-      exportBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Generating…';
-    }
-
-    const tabToRestore = activeTab; // remember before we show all
-
-    /* Step 1: apply export mode
-       CSS rule:  body.pdf-export-mode .areaBox.tab-hidden { display: block !important }
-       so all panels become visible without touching their classes */
-    document.body.classList.add('pdf-export-mode');
-
-    /* Step 2: wait two frames for repaint */
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-
-        const opt = {
-          margin: 0,
-          filename: 'Brijesh_Soni_Resume.pdf',
-          image: { type: 'jpeg', quality: 1.0 },
-          html2canvas: {
-            scale: 3,
-            useCORS: true,
-            logging: false,
-            letterRendering: true,
-            backgroundColor: '#ffffff'
-          },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        };
-
-        html2pdf().set(opt).from(resumeEl).save()
-          .then(restoreAfterExport)
-          .catch(function (err) {
-            console.error('PDF export failed:', err);
-            restoreAfterExport();
-          });
-
-        function restoreAfterExport() {
-          /* Remove export mode — hidden tab panels are hidden again via CSS */
-          document.body.classList.remove('pdf-export-mode');
-
-          /* Re-activate the previously active tab (re-applies tab-hidden to others) */
-          activateTab(tabToRestore, false);
-
-          /* Restore button */
-          if (exportBtn) {
-            exportBtn.classList.remove('exporting');
-            exportBtn.innerHTML = '<i class="fa fa-file-pdf-o"></i> Export to PDF';
-          }
-        }
-
-      });
-    });
+    document.body.classList.add('pdf-export-mode'); // shows every tab
+    document.title = 'Brijesh_Soni_Resume';         // suggested file name
+    window.addEventListener('afterprint', restore);
+    window.print();
   };
 
   /* ============================================================
@@ -228,24 +186,24 @@
     ROOT.setAttribute('data-mode', mode === 'dark' ? 'dark' : 'light');
   }
 
-  function syncSwatches(active) {
-    document.querySelectorAll('.swatch').forEach(function (el) {
-      el.classList.toggle('active', el.getAttribute('data-theme') === active);
-    });
+  function syncThemeButton(theme) {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const name = theme.charAt(0).toUpperCase() + theme.slice(1);
+    const text = 'Theme: ' + name + ' (click to change colour)';
+    btn.title = text;
+    btn.setAttribute('aria-label', text);
   }
 
   function syncModeButton(mode) {
     const btn = document.getElementById('mode-toggle');
     if (!btn) return;
-    const icon = btn.querySelector('.icon');
-    const lbl = btn.querySelector('.label');
-    if (mode === 'dark') {
-      if (icon) icon.textContent = '☀️';
-      if (lbl) lbl.textContent = 'Light Mode';
-    } else {
-      if (icon) icon.textContent = '🌙';
-      if (lbl) lbl.textContent = 'Dark Mode';
-    }
+    const icon = btn.querySelector('.fa');
+    const dark = mode === 'dark';
+    if (icon) icon.className = 'fa ' + (dark ? 'fa-sun-o' : 'fa-moon-o');
+    const text = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.title = text;
+    btn.setAttribute('aria-label', text);
   }
 
 
