@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Free UI/UX Templates — résumé, portfolio and UI kits</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #fff; --text: #1c2430; --muted: #5b6676;
+    --border: #dde3ea; --accent: #2a3850; --accent-2: #506888;
+    --ok: #1f7a46; --ok-bg: #e3f4ea; --warn: #8a5a00; --warn-bg: #fdf1d8;
+    --bad: #9b2c2c; --bad-bg: #fbe3e3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { background: linear-gradient(150deg, #2a3850, #18222e); color: #fff; padding: 28px 24px 22px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; color: #c9d3df; max-width: 860px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 20px 48px; }
+  h2 { font-size: 18px; margin: 34px 0 6px; color: var(--accent); border-bottom: 2px solid var(--accent-2); padding-bottom: 4px; }
+  p.note { color: var(--muted); margin: 4px 0 14px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; position: sticky; top: 0; z-index: 5; }
+  .controls input { flex: 1 1 260px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+  .chip { border: 1px solid var(--border); background: #eef2f7; color: var(--accent); padding: 6px 12px; border-radius: 16px; cursor: pointer; font: inherit; font-size: 12.5px; }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card h3 a { color: var(--accent); text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+  .badge { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .lic-ok { background: var(--ok-bg); color: var(--ok); }
+  .lic-warn { background: var(--warn-bg); color: var(--warn); }
+  .lic-bad { background: var(--bad-bg); color: var(--bad); }
+  .tag { background: #eef2f7; color: var(--accent-2); padding: 2px 8px; border-radius: 10px; }
+  .card p { margin: 0; color: var(--muted); }
+  .links { display: flex; gap: 12px; font-size: 13px; margin-top: auto; padding-top: 4px; }
+  .links a { color: var(--accent-2); }
+  .pick { border-left: 4px solid var(--ok); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #eef2f7; color: var(--accent); font-size: 13px; }
+  td a { color: var(--accent-2); }
+  .empty { color: var(--muted); padding: 12px 0; display: none; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 36px; }
+  footer a { color: var(--accent-2); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Free UI/UX templates: résumé, portfolio and UI kits</h1>
+  <p>Gathered 17 Dec 2026 for redesigning the résumé site. GitHub licences, stars and last-update dates come from GitHub's own data on that day. Licences of the other sites come from their licence pages. Check the licence again before you copy anything, because it can change.</p>
+</header>
+
+<main>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search by name, tech or licence (e.g. tailwind, MIT, sidebar)…" aria-label="Search templates"/>
+    <button class="chip active" type="button" data-cat="all">All</button>
+    <button class="chip" type="button" data-cat="resume">Résumé / portfolio</button>
+    <button class="chip" type="button" data-cat="kit">UI kits &amp; components</button>
+    <button class="chip" type="button" data-cat="site">Template websites</button>
+  </div>
+
+  <section data-block="picks">
+    <h2>Best fits for this résumé site</h2>
+    <p class="note">The closest to the current layout (sidebar plus tabbed sections, plain HTML/CSS/JS, no build step), with permissive licences.</p>
+    <div class="grid" id="picks"></div>
+  </section>
+
+  <section data-block="resume">
+    <h2>Résumé and portfolio templates on GitHub</h2>
+    <p class="note">All have a permissive licence (MIT or CC0), so you can use, change and publish them, including commercially. Keep the original licence notice in the code.</p>
+    <div class="grid" data-section="resume"></div>
+    <p class="empty" data-empty="resume">Nothing matches the search.</p>
+  </section>
+
+  <section data-block="kit">
+    <h2>UI kits and component libraries</h2>
+    <p class="note">Building blocks rather than finished pages. Useful if the site is rebuilt with Tailwind, Bootstrap or React.</p>
+    <div class="grid" data-section="kit"></div>
+    <p class="empty" data-empty="kit">Nothing matches the search.</p>
+  </section>
+
+  <section data-block="site">
+    <h2>Free template websites (outside GitHub)</h2>
+    <p class="note">Free, but most require a visible credit. Read each site's conditions first.</p>
+    <div class="grid" data-section="site"></div>
+    <p class="empty" data-empty="site">Nothing matches the search.</p>
+  </section>
+
+  <h2>Not included, and why</h2>
+  <table>
+    <thead><tr><th>Project</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/saadpasta/developerFolio" target="_blank" rel="noopener">saadpasta/developerFolio</a></td><td>GPL-3.0. Free, but copyleft: a site built from it must also be released under GPL-3.0.</td></tr>
+      <tr><td><a href="https://github.com/soumyajit4419/Portfolio" target="_blank" rel="noopener">soumyajit4419/Portfolio</a></td><td>No licence file, so by default all rights are reserved. Fine for inspiration, not for copying.</td></tr>
+      <tr><td><a href="https://github.com/cruip/tailwind-landing-page-template" target="_blank" rel="noopener">cruip/tailwind-landing-page-template</a>, <a href="https://github.com/cruip/open-react-template" target="_blank" rel="noopener">cruip/open-react-template</a></td><td>No licence file at the top of the repository.</td></tr>
+      <tr><td><a href="https://github.com/mdbootstrap/mdb-ui-kit" target="_blank" rel="noopener">mdbootstrap/mdb-ui-kit</a></td><td>No licence file at the top of the repository, and GitHub cannot identify a licence.</td></tr>
+      <tr><td><a href="https://github.com/jsonresume/resume-schema" target="_blank" rel="noopener">jsonresume/resume-schema</a></td><td>MIT, but the repository is archived (no longer maintained).</td></tr>
+      <tr><td><a href="https://github.com/emmabostian/developer-portfolios" target="_blank" rel="noopener">emmabostian/developer-portfolios</a></td><td>A long list of real developer portfolios. Great for ideas, but each site belongs to its owner and is not a template.</td></tr>
+      <tr><td>TemplateMo</td><td>Its licence terms could not be confirmed.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Licence quick guide</h2>
+  <table>
+    <thead><tr><th>Licence</th><th>What it means for you</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge lic-ok">MIT</span></td><td>Use, change and publish freely, including commercially. Keep the copyright and licence notice in the code; no visible credit is needed on the page.</td></tr>
+      <tr><td><span class="badge lic-ok">CC0</span></td><td>Public domain. No conditions at all.</td></tr>
+      <tr><td><span class="badge lic-warn">CC BY 3.0 / 4.0</span></td><td>Free, including commercially, but you must credit the author visibly, usually by keeping the footer credit.</td></tr>
+      <tr><td><span class="badge lic-warn">Vendor free licence</span></td><td>Free with the vendor's own conditions, such as keeping a credit link, no client work, or no resale.</td></tr>
+      <tr><td><span class="badge lic-bad">GPL-3.0</span></td><td>Free, but anything built from it must be shared under GPL-3.0 too.</td></tr>
+      <tr><td><span class="badge lic-bad">No licence</span></td><td>All rights reserved by default. Look, but don't copy.</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    Sources for the non-GitHub licences:
+    <a href="https://html5up.net/license" target="_blank" rel="noopener">HTML5 UP licence</a> ·
+    <a href="https://colorlib.com/wp/licence/" target="_blank" rel="noopener">Colorlib licence</a> ·
+    <a href="https://bootstrapmade.com/license/" target="_blank" rel="noopener">BootstrapMade licence</a> ·
+    <a href="https://www.untitledui.com/license" target="_blank" rel="noopener">Untitled UI licence</a> ·
+    <a href="https://help.figma.com/hc/en-us/articles/360042296374-Figma-Community-copyright-and-licensing" target="_blank" rel="noopener">Figma Community licensing</a>
+  </footer>
+</main>
+
+<script>
+/* lic: ok | warn | bad (colour of the licence badge) */
+const ITEMS = [
+  /* ── Résumé / portfolio (GitHub) ───────────────────── */
+  { cat: 'resume', pick: true, name: 'Start Bootstrap — Resume', repo: 'StartBootstrap/startbootstrap-resume', demo: 'https://startbootstrap.com/theme/resume/', license: 'MIT', lic: 'ok', stars: '2.2k', updated: 'Apr 2024', tech: ['Bootstrap 5', 'HTML/CSS/JS'],
+    note: 'Fixed side navigation with one-page sections (about, experience, education, skills). The nearest match to the current layout, with no build step needed.' },
+  { cat: 'resume', pick: true, name: 'vCard — Personal Portfolio', repo: 'codewithsadee/vcard-personal-portfolio', demo: 'https://codewithsadee.github.io/vcard-personal-portfolio/', license: 'MIT', lic: 'ok', stars: '8.2k', updated: 'Jun 2025', tech: ['HTML/CSS/JS'],
+    note: 'Profile sidebar with contact details plus tabbed pages (About, Resume, Portfolio, Blog, Contact). Very close to the sidebar-plus-tabs design of this site.' },
+  { cat: 'resume', pick: true, name: 'Dev Portfolio', repo: 'RyanFitzgerald/devportfolio', demo: 'https://ryanfitzgerald.github.io/devportfolio', license: 'MIT', lic: 'ok', stars: '5.0k', updated: 'May 2026', tech: ['HTML/CSS'],
+    note: 'Clean single-page developer portfolio with experience, projects and skills. Updated recently.' },
+  { cat: 'resume', name: 'Start Bootstrap — Freelancer', repo: 'StartBootstrap/startbootstrap-freelancer', demo: 'https://startbootstrap.com/theme/freelancer/', license: 'MIT', lic: 'ok', stars: '2.6k', updated: 'Mar 2024', tech: ['Bootstrap 5'],
+    note: 'One-page portfolio with a project grid.' },
+  { cat: 'resume', name: 'Start Bootstrap — Personal', repo: 'StartBootstrap/startbootstrap-personal', demo: '', license: 'MIT', lic: 'ok', stars: '158', updated: 'Jun 2024', tech: ['Bootstrap 5'],
+    note: 'Multi-page personal site with separate résumé and projects pages.' },
+  { cat: 'resume', name: 'Master Portfolio', repo: 'ashutosh1919/masterPortfolio', demo: 'https://ashutoshhathidara.com', license: 'MIT', lic: 'ok', stars: '4.2k', updated: 'Jan 2026', tech: ['React'],
+    note: 'React portfolio with colour themes; content is edited in one file.' },
+  { cat: 'resume', name: 'Awesome Portfolio Websites', repo: 'smaranjitghose/awesome-portfolio-websites', demo: 'https://portfolio.smaranjitghose.com/', license: 'MIT', lic: 'ok', stars: '2.8k', updated: 'Aug 2024', tech: ['HTML/CSS/JS'],
+    note: 'Ready-made portfolio meant for GitHub Pages; beginner-friendly.' },
+  { cat: 'resume', name: 'al-folio', repo: 'alshedivat/al-folio', demo: 'https://alshedivat.github.io/al-folio/', license: 'MIT', lic: 'ok', stars: '16.4k', updated: 'Dec 2026', tech: ['Jekyll', 'GitHub Pages'],
+    note: 'Minimal, very popular academic/professional site with CV page, projects and blog. Actively maintained.' },
+  { cat: 'resume', name: 'Academic Pages', repo: 'academicpages/academicpages.github.io', demo: 'https://academicpages.github.io', license: 'MIT', lic: 'ok', stars: '17.9k', updated: 'Nov 2026', tech: ['Jekyll', 'GitHub Pages'],
+    note: 'Profile sidebar with CV, publications, talks and portfolio pages.' },
+  { cat: 'resume', name: 'Minimal Mistakes', repo: 'mmistakes/minimal-mistakes', demo: 'https://mmistakes.github.io/minimal-mistakes/', license: 'MIT', lic: 'ok', stars: '13.6k', updated: 'Dec 2026', tech: ['Jekyll', 'GitHub Pages'],
+    note: 'Flexible two-column theme with author sidebar and several skins.' },
+  { cat: 'resume', name: 'Hugo Profile', repo: 'gurusabarish/hugo-profile', demo: 'https://hugo-profile.netlify.app', license: 'MIT', lic: 'ok', stars: '1.1k', updated: 'Oct 2026', tech: ['Hugo'],
+    note: 'Portfolio/résumé theme with experience, education and achievements sections; light and dark mode.' },
+  { cat: 'resume', name: 'Blowfish', repo: 'nunocoracao/blowfish', demo: 'https://blowfish.page', license: 'MIT', lic: 'ok', stars: '3.0k', updated: 'Dec 2026', tech: ['Hugo', 'Tailwind'],
+    note: 'Polished personal-site theme with profile homepage and colour schemes.' },
+  { cat: 'resume', name: 'AstroPaper', repo: 'satnaing/astro-paper', demo: 'https://astro-paper.pages.dev/', license: 'MIT', lic: 'ok', stars: '5.3k', updated: 'Dec 2026', tech: ['Astro', 'Tailwind'],
+    note: 'Fast, accessible, minimal personal site and blog with light and dark mode.' },
+  { cat: 'resume', name: 'Astrofy', repo: 'manuelernestog/astrofy', demo: 'https://astrofy-template.netlify.app/', license: 'MIT', lic: 'ok', stars: '1.5k', updated: 'Jul 2024', tech: ['Astro', 'Tailwind', 'daisyUI'],
+    note: 'Sidebar portfolio with CV page, projects and blog.' },
+  { cat: 'resume', name: 'GitHub Pages theme — Minimal', repo: 'pages-themes/minimal', demo: 'https://pages-themes.github.io/minimal/', license: 'CC0', lic: 'ok', stars: '1.8k', updated: 'Aug 2024', tech: ['Jekyll', 'GitHub Pages'],
+    note: 'Official GitHub Pages theme, public domain. Simple fixed left column.' },
+  { cat: 'resume', name: 'Landing Page (Tailwind Toolbox)', repo: 'tailwindtoolbox/Landing-Page', demo: 'https://tailwindtoolbox.github.io/Landing-Page', license: 'MIT', lic: 'ok', stars: '1.5k', updated: 'Apr 2024', tech: ['Tailwind', 'HTML'],
+    note: 'Simple one-page landing layout; a possible starting point for a company page.' },
+
+  /* ── UI kits & components ──────────────────────────── */
+  { cat: 'kit', name: 'shadcn/ui', repo: 'shadcn-ui/ui', demo: 'https://ui.shadcn.com', license: 'MIT', lic: 'ok', stars: '131k', updated: 'Dec 2026', tech: ['React', 'Tailwind'],
+    note: 'Copy-paste React components; the most-starred kit in this list.' },
+  { cat: 'kit', name: 'daisyUI', repo: 'saadeghi/daisyui', demo: 'https://daisyui.com', license: 'MIT', lic: 'ok', stars: '43.2k', updated: 'Dec 2026', tech: ['Tailwind', 'any framework'],
+    note: 'Tailwind plugin with ready components and many built-in themes; works with plain HTML.' },
+  { cat: 'kit', name: 'Tabler', repo: 'tabler/tabler', demo: 'https://tabler.io', license: 'MIT', lic: 'ok', stars: '42.3k', updated: 'Dec 2026', tech: ['Bootstrap 5', 'HTML'],
+    note: 'Dashboard UI kit with many page layouts.' },
+  { cat: 'kit', name: 'AdminLTE', repo: 'ColorlibHQ/AdminLTE', demo: 'https://adminlte.io', license: 'MIT', lic: 'ok', stars: '45.7k', updated: 'Dec 2026', tech: ['Bootstrap 5', 'HTML'],
+    note: 'Classic admin dashboard template.' },
+  { cat: 'kit', name: 'HyperUI', repo: 'markmead/hyperui', demo: 'https://hyperui.dev', license: 'MIT', lic: 'ok', stars: '12.3k', updated: 'Dec 2026', tech: ['Tailwind', 'HTML'],
+    note: 'Free copy-paste Tailwind sections: headers, cards, footers and more.' },
+  { cat: 'kit', name: 'Flowbite', repo: 'themesberg/flowbite', demo: 'https://flowbite.com', license: 'MIT', lic: 'ok', stars: '9.4k', updated: 'Dec 2026', tech: ['Tailwind', 'JS'],
+    note: 'Tailwind component library with interactive parts (modals, tabs, dropdowns). The open-source library is MIT; its Pro blocks are paid.' },
+  { cat: 'kit', name: 'Preline UI', repo: 'htmlstreamofficial/preline', demo: 'https://preline.co', license: 'MIT + Fair Use', lic: 'ok', stars: '6.6k', updated: 'Nov 2026', tech: ['Tailwind', 'JS'],
+    note: 'Dual licence: MIT plus the "Preline UI Fair Use License"; its licence file says it is free for personal and commercial projects.' },
+  { cat: 'kit', name: 'Uiverse (Galaxy)', repo: 'uiverse-io/galaxy', demo: 'https://Uiverse.io', license: 'MIT', lic: 'ok', stars: '15.7k', updated: 'Sep 2024', tech: ['CSS', 'Tailwind'],
+    note: 'Community-made buttons, cards, loaders and toggles.' },
+  { cat: 'kit', name: 'CoreUI', repo: 'coreui/coreui', demo: 'https://coreui.io/bootstrap/docs/getting-started/introduction/', license: 'MIT', lic: 'ok', stars: '883', updated: 'Dec 2026', tech: ['Bootstrap 5'],
+    note: 'Bootstrap-based component library (free edition).' },
+  { cat: 'kit', name: 'Material Kit', repo: 'creativetimofficial/material-kit', demo: 'https://www.creative-tim.com/product/material-kit', license: 'MIT', lic: 'ok', stars: '5.9k', updated: 'Oct 2024', tech: ['Bootstrap 5', 'Material'],
+    note: 'Material Design styled UI kit with example pages.' },
+  { cat: 'kit', name: 'Argon Design System', repo: 'creativetimofficial/argon-design-system', demo: 'https://www.creative-tim.com/product/argon-design-system', license: 'MIT', lic: 'ok', stars: '2.5k', updated: 'Jun 2024', tech: ['Bootstrap 4'],
+    note: 'Design system with example pages. Its licence file is MIT (GitHub shows it as unrecognised because the file is written in HTML).' },
+  { cat: 'kit', name: 'Meghna', repo: 'themefisher/meghna-bootstrap', demo: '',license: 'MIT', lic: 'ok', stars: '40', updated: 'Oct 2025', tech: ['Bootstrap'],
+    note: 'One-page agency/business template; could suit a company page.' },
+
+  /* ── Template websites ─────────────────────────────── */
+  { cat: 'site', name: 'HTML5 UP', url: 'https://html5up.net', license: 'CC BY 3.0', lic: 'warn', tech: ['HTML/CSS/JS'],
+    note: 'Polished responsive templates. Free for personal and commercial use; credit HTML5 UP.' },
+  { cat: 'site', name: 'Colorlib free templates', url: 'https://colorlib.com/wp/free-website-templates/', license: 'CC BY 3.0', lic: 'warn', tech: ['Bootstrap', 'HTML'],
+    note: 'Large collection. Its licence page says free versions must keep the footer credit (an FAQ page says otherwise, so follow the licence page).' },
+  { cat: 'site', name: 'BootstrapMade', url: 'https://bootstrapmade.com', license: 'Vendor free licence', lic: 'warn', tech: ['Bootstrap 5'],
+    note: 'Free licence: keep "Designed by BootstrapMade" in the footer, personal projects only (no client work); the contact-form script is paid.' },
+  { cat: 'site', name: 'Start Bootstrap', url: 'https://startbootstrap.com/themes', license: 'MIT', lic: 'ok', tech: ['Bootstrap 5'],
+    note: 'Its themes are MIT on GitHub, including the Resume theme recommended above.' },
+  { cat: 'site', name: 'Figma Community', url: 'https://www.figma.com/community', license: 'CC BY 4.0 (default)', lic: 'warn', tech: ['Figma'],
+    note: 'Free files default to CC BY 4.0 (credit the creator); creators can choose other licences, so check each file.' },
+  { cat: 'site', name: 'Untitled UI (free Figma kit)', url: 'https://www.untitledui.com/free-figma-ui-kit', license: 'Vendor free licence', lic: 'warn', tech: ['Figma'],
+    note: 'Free for unlimited personal and commercial projects; you may not redistribute it as your own kit or template. Sharing inside a company needs a paid licence.' },
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function card(it, highlight) {
+  const main = it.repo ? 'https://github.com/' + it.repo : it.url;
+  const links = [];
+  if (it.repo) links.push(`<a href="${esc(main)}" target="_blank" rel="noopener">GitHub</a>`);
+  if (it.demo) links.push(`<a href="${esc(it.demo)}" target="_blank" rel="noopener">Live demo</a>`);
+  if (!it.repo) links.push(`<a href="${esc(main)}" target="_blank" rel="noopener">Visit site</a>`);
+  const meta = [`<span class="badge lic-${it.lic}">${esc(it.license)}</span>`];
+  if (it.stars) meta.push(`<span>★ ${esc(it.stars)}</span>`);
+  if (it.updated) meta.push(`<span>updated ${esc(it.updated)}</span>`);
+  it.tech.forEach(t => meta.push(`<span class="tag">${esc(t)}</span>`));
+  return `<div class="card${highlight ? ' pick' : ''}">
+    <h3><a href="${esc(main)}" target="_blank" rel="noopener">${esc(it.name)}</a></h3>
+    <div class="meta">${meta.join('')}</div>
+    <p>${esc(it.note)}</p>
+    <div class="links">${links.join('')}</div>
+  </div>`;
+}
+
+document.getElementById('picks').innerHTML = ITEMS.filter(i => i.pick).map(i => card(i, true)).join('');
+
+let cat = 'all';
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const filtering = q !== '' || cat !== 'all';
+  document.querySelector('[data-block="picks"]').style.display = filtering ? 'none' : '';
+  ['resume', 'kit', 'site'].forEach(sec => {
+    const hidden = cat !== 'all' && cat !== sec;
+    const list = hidden ? [] : ITEMS.filter(i => i.cat === sec &&
+      (!q || [i.name, i.repo || '', i.license, i.note, i.tech.join(' ')].join(' ').toLowerCase().includes(q)));
+    document.querySelector(`[data-block="${sec}"]`).style.display = hidden ? 'none' : '';
+    document.querySelector(`[data-section="${sec}"]`).innerHTML = list.map(i => card(i, false)).join('');
+    document.querySelector(`[data-empty="${sec}"]`).style.display = !hidden && !list.length ? 'block' : 'none';
+  });
+}
+document.getElementById('q').addEventListener('input', render);
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+  cat = b.dataset.cat;
+  render();
+}));
+render();
+</script>
+</body>
+</html>
