@@ -3,619 +3,509 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Brijesh Soni – Application Architect, Senior Software Architect and hands-on Full Stack Engineer with 20+ years in enterprise software."/>
   <link rel="icon" type="image/png" href="favicon_io _me/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="favicon_io _me/favicon-16x16.png" />
   <link rel="shortcut icon" href="favicon_io _me/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="favicon_io _me/apple-touch-icon.png" />
   <title>Brijesh Soni – Application Architect | Senior Software Architect | Hands-On Full Stack Engineer</title>
 
-  <!-- Font Awesome 4 (matches original icons) -->
+  <!-- Fonts: Alata (headings, navigation) and Lora (body), as in Hugo Profile -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"/>
+
+  <!-- Font Awesome 4 icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
 
-  <!-- Resume Stylesheet -->
-  <link rel="stylesheet" href="resume-style.css?v=7"/>
-
+  <link rel="stylesheet" href="resume-style.css?v=9"/>
 </head>
 <body>
 
 <!-- ══════════════════════════════════════════════════════════
-     MAIN RESUME CARD
+     NAVIGATION BAR
      ══════════════════════════════════════════════════════════ -->
-<div class="shadowBox" id="resume-main">
-  <section class="main">
+<header id="site-header">
+  <nav class="navbar" aria-label="Main">
+    <a class="brand" href="#hero">
+      <span class="brand-mark" aria-hidden="true">BS</span>
+      <span class="brand-name">Brijesh Soni</span>
+    </a>
 
-    <!-- ══════════════════════════════
-         LEFT SIDEBAR
-         ══════════════════════════════ -->
-    <div class="side_left">
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <i class="fa fa-bars" aria-hidden="true"></i>
+    </button>
 
-      <div class="profile"></div>
+    <div id="nav-menu" class="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
-      <!-- Name -->
-      <div class="profile_name">
-        <h1><strong>Brijesh</strong> Soni</h1>
-        <h2>Application Architect | Senior Software Architect | Hands-On Full Stack Engineer</h2>
+      <div class="nav-tools">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Change colour theme" aria-label="Change colour theme">
+          <i class="fa fa-paint-brush" aria-hidden="true"></i>
+        </button>
+        <button id="mode-toggle" class="icon-btn" type="button" title="Switch to dark mode" aria-label="Switch to dark mode">
+          <i class="fa fa-moon-o" aria-hidden="true"></i>
+        </button>
+        <a id="btn-download" class="icon-btn" href="pdf/Brijesh_Soni_Application_Architect_Resume.pdf" download="Brijesh_Soni_Application_Architect_Resume.pdf" title="Download PDF" aria-label="Download PDF">
+          <i class="fa fa-download" aria-hidden="true"></i>
+        </a>
       </div>
+    </div>
+  </nav>
+</header>
 
-      <!-- About Me -->
-      <div class="boxArea about">
-        <div class="title">
-          <span><em>
-            <svg height="18" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-              <path d="M10.46 16.07C4.92 18.28 1 23.68 1 30a1 1 0 0 0 1 1h28a1 1 0 0 0 1-1c0-6.32-3.93-11.72-9.47-13.93A10 10 0 0 1 16 18a10 10 0 0 1-5.54-1.93zM16 1a8 8 0 1 0 0 16A8 8 0 0 0 16 1z"/>
-            </svg>
-          </em></span>
-          <h3>About Me</h3>
+<main>
+
+  <!-- ══════════════════════════════════════════════════════════
+       HERO
+       ══════════════════════════════════════════════════════════ -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="hero-hi">Hi, my name is</p>
+        <h1 class="hero-name">Brijesh Soni.</h1>
+        <h2 class="hero-tagline">I architect and build enterprise software.</h2>
+        <p class="hero-summary">
+          Application Architect, Senior Software Architect and hands-on Full Stack Engineer with
+          <strong>20+</strong> years in enterprise software development, application architecture,
+          system design and end-to-end delivery.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-outline" href="pdf/Brijesh_Soni_Application_Architect_Resume.pdf" download="Brijesh_Soni_Application_Architect_Resume.pdf">Resume</a>
+          <a class="circle-link" href="https://linkedin.com/in/ibrijeshsoni0810/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+          <a class="circle-link" href="https://github.com/ibrijeshsoni" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+          <a class="circle-link" href="mailto:ibrijeshsoni@gmail.com" title="Email" aria-label="Email"><i class="fa fa-envelope" aria-hidden="true"></i></a>
+          <a class="circle-link" href="https://ibrijeshsoni.github.io/ranjansoft/" target="_blank" rel="noopener" title="RanjanSoft" aria-label="RanjanSoft"><i class="fa fa-globe" aria-hidden="true"></i></a>
         </div>
-        <div class="contentArea">
-          <p>
-            <ul class="info">
-              <li>Hands-on Software Architect and Full Stack Engineer with <strong>20+</strong> years in enterprise software development, application architecture, system design and end-to-end delivery.</li>
-              <li><strong>8</strong> years in Java and Spring Boot, <strong>7</strong> in Python, <strong>3</strong> in React.js and <strong>1.5</strong> years of hands-on Apache Kafka.</li>
-              <li>Experienced in microservices, distributed systems, REST APIs, event-driven integration and scalable data exchange platforms.</li>
-              <li><strong>2</strong> years of enterprise architecture and <strong>6</strong> years of production ownership: reliability, performance, deployments and troubleshooting.</li>
-              <li>Balances architecture with coding, implementation, code reviews and mentoring; quick to learn new platforms and technologies.</li>
-            </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="images/brijesh-soni.png" alt="Portrait of Brijesh Soni" width="320" height="320"/>
+      </div>
+    </div>
+    <div class="plus-pattern" aria-hidden="true"></div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       ABOUT ME
+       ══════════════════════════════════════════════════════════ -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-badge" aria-hidden="true">
+          <span class="about-years">20+</span>
+          <span class="about-label">years in enterprise software</span>
+        </div>
+        <div class="about-text">
+          <ul class="about-points">
+            <li>Hands-on Software Architect and Full Stack Engineer with <strong>20+</strong> years in enterprise software development, application architecture, system design and end-to-end delivery.</li>
+            <li><strong>8</strong> years in Java and Spring Boot, <strong>7</strong> in Python, <strong>3</strong> in React.js and <strong>1.5</strong> years of hands-on Apache Kafka.</li>
+            <li>Experienced in microservices, distributed systems, REST APIs, event-driven integration and scalable data exchange platforms.</li>
+            <li><strong>2</strong> years of enterprise architecture and <strong>6</strong> years of production ownership: reliability, performance, deployments and troubleshooting.</li>
+            <li>Balances architecture with coding, implementation, code reviews and mentoring; quick to learn new platforms and technologies.</li>
+          </ul>
+          <p>Here are the technologies I work with most:</p>
+          <ul class="tech-list">
+            <li>Java &amp; Spring Boot</li>
+            <li>Python &amp; FastAPI</li>
+            <li>React.js &amp; TypeScript</li>
+            <li>Node.js &amp; Express.js</li>
+            <li>Apache Kafka</li>
+            <li>PostgreSQL &amp; MySQL</li>
+            <li>Docker &amp; Kubernetes</li>
+            <li>RAG pipelines &amp; local LLMs</li>
+          </ul>
+          <p class="about-extra">
+            <span><strong>Languages:</strong> English, Gujarati, Hindi, German (basic), French (basic)</span>
+            <span><strong>Interests:</strong> Coding, Reading, Learning</span>
           </p>
         </div>
       </div>
-
-      <!-- Contact -->
-      <div class="boxArea contact">
-        <div class="title">
-          <span><em>
-            <svg height="18" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-              <path d="M351.5 339.3c-18.8-4.1-41.3 3.1-49.4 20.6-4.7 10.1-5.4 23.9-15.6 28.4-7.3 3.3-15.7-.4-22.7-4.3-34.4-19.2-103.4-156.4-98.2-195.5 1-7.9 3.2-16.9 10.1-20.8 9.7-5.5 21.2 2.2 32.1 4.4 18.9 4 38-9.8 46-27.3 8-17.5 7.1-37.8 4.4-56.9-3.2-22.3-9.2-45.2-24-62.1-42.2-48-104.5.4-129.4 40.9C88.8 92.8 80 122.7 75.8 152.8 66.7 217 182 446.4 239 477.5c26.7 14.6 55.9 25.3 86.2 28 47.4 4.2 123.4-16.9 110.1-79.4-4.7-22-19.5-40.5-35.5-56.3C386 356.2 370.3 343.4 351.5 339.3z"/>
-            </svg>
-          </em></span>
-          <h3>Contact Me</h3>
-        </div>
-        <div class="contentArea">
-          <div class="contact-list">
-            <span><em>
-              <svg height="16" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-                <path d="M351.5 339.3c-18.8-4.1-41.3 3.1-49.4 20.6-4.7 10.1-5.4 23.9-15.6 28.4-7.3 3.3-15.7-.4-22.7-4.3-34.4-19.2-103.4-156.4-98.2-195.5 1-7.9 3.2-16.9 10.1-20.8 9.7-5.5 21.2 2.2 32.1 4.4 18.9 4 38-9.8 46-27.3 8-17.5 7.1-37.8 4.4-56.9-3.2-22.3-9.2-45.2-24-62.1-42.2-48-104.5.4-129.4 40.9C88.8 92.8 80 122.7 75.8 152.8 66.7 217 182 446.4 239 477.5c26.7 14.6 55.9 25.3 86.2 28 47.4 4.2 123.4-16.9 110.1-79.4-4.7-22-19.5-40.5-35.5-56.3C386 356.2 370.3 343.4 351.5 339.3z"/>
-              </svg>
-            </em></span>
-            <h3><a href="tel:+919819855471">+91 98198 55471</a></h3>
-          </div>
-          <div class="contact-list">
-            <span><em>
-              <svg height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 10c-.266 0-.5-.094-1-.336L0 6v7c0 .55.45 1 1 1h14c.55 0 1-.45 1-1V6L9 9.664C8.5 9.906 8.266 10 8 10zM15 2H1C.45 2 0 2.45 0 3v.758l8 4.205 8-4.205V3c0-.55-.45-1-1-1z"/>
-              </svg>
-            </em></span>
-            <h3><a href="mailto:ibrijeshsoni@gmail.com">ibrijeshsoni@gmail.com</a></h3>
-          </div>
-          <div class="contact-list">
-            <span><em>
-              <svg height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M15.45 7L14 5.551V2c0-.55-.45-1-1-1h-1c-.55 0-1 .45-1 1v.553L9 .555C8.727.297 8.477 0 8 0S7.273.297 7 .555L.55 7C.238 7.325 0 7.562 0 8c0 .563.432 1 1 1h1v6c0 .55.45 1 1 1h3v-5c0-.55.45-1 1-1h2c.55 0 1 .45 1 1v5h3c.55 0 1-.45 1-1V9h1c.568 0 1-.437 1-1 0-.438-.238-.675-.55-1z"/>
-              </svg>
-            </em></span>
-            <h3>Mumbai, India</h3>
-          </div>
-          <div class="contact-list">
-            <span><em>
-              <svg height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-              </svg>
-            </em></span>
-            <h3><a href="https://linkedin.com/in/ibrijeshsoni0810/" target="_blank">linkedin.com/in/ibrijeshsoni0810</a></h3>
-          </div>
-          <div class="contact-list">
-            <span><em>
-              <svg height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-              </svg>
-            </em></span>
-            <h3><a href="https://github.com/ibrijeshsoni" target="_blank">github.com/ibrijeshsoni</a></h3>
-          </div>
-          <div class="contact-list">
-            <span><em>
-              <svg height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-            </em></span>
-            <h3><a href="https://ibrijeshsoni.github.io/ranjansoft/" target="_blank" rel="noopener">RanjanSoft</a>(Founder)</h3>
-          </div>
-        </div>
-      </div>
-
-      <!-- Education -->
-      <div class="boxArea education">
-        <div class="title">
-          <span><em>
-            <svg height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-            </svg>
-          </em></span>
-          <h3>Education</h3>
-        </div>
-        <div class="contentArea">
-          <div class="education_fild">
-            <p>Started 2003</p>
-            <strong>Bachelor of Science in Computer Science</strong>
-            <p>Mahatma Gandhi Kashi Vidyapith, Varanasi</p>
-          </div>
-          <div class="education_fild">
-            <p>1998 – 2000</p>
-            <strong>Higher Secondary Certificate</strong>
-            <p>Uttar Pradesh State Board</p>
-          </div>
-          <div class="education_fild">
-            <p>1988 – 1998</p>
-            <strong>SSC in Design</strong>
-            <p>Maharashtra State Board</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interests -->
-      <div class="boxArea interests">
-        <div class="title">
-          <span><em>
-            <svg height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-          </em></span>
-          <h3>Interests</h3>
-        </div>
-        <div class="contentArea">
-          <div class="education_fild">
-            <p>Coding</p>
-            <p>Reading</p>
-            <p>Learning</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Language -->
-      <div class="boxArea interests">
-        <div class="title">
-          <span><em>
-            <svg height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="2" y1="12" x2="22" y2="12"/>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-            </svg>
-          </em></span>
-          <h3>Language</h3>
-        </div>
-        <div class="contentArea">
-          <div class="language-category">
-            <div class="grid-container">
-              <div class="list p-80"><strong>English</strong></div>
-              <div class="list p-100"><strong>Gujarati</strong></div>
-              <div class="list p-100"><strong>Hindi</strong></div>
-              <div class="list p-20"><strong>German</strong></div>
-              <div class="list p-20"><strong>French</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /.side_left -->
-
-
-    <!-- ══════════════════════════════
-         RIGHT MAIN CONTENT
-         ══════════════════════════════ -->
-    <div class="side_Right">
-
-      <!-- Name (visible on mobile) -->
-      <div class="profile_name">
-        <h1><strong>Brijesh</strong> Soni</h1>
-        <h2>Application Architect | Senior Software Architect | Hands-On Full Stack Engineer</h2>
-      </div>
-
-      <!-- Navigation -->
-      <nav class="page-nav">
-        <a href="#experience" data-tab="experience">Experience</a>
-        <a href="#projects"   data-tab="projects">Projects</a>
-        <a href="#skills"     data-tab="skills">Professional Skills</a>
-
-        <div class="nav-tools">
-          <button id="theme-toggle" class="icon-btn" type="button" title="Change colour theme" aria-label="Change colour theme">
-            <i class="fa fa-paint-brush" aria-hidden="true"></i>
-          </button>
-          <button id="mode-toggle" class="icon-btn" type="button" title="Switch to dark mode" aria-label="Switch to dark mode">
-            <i class="fa fa-moon-o" aria-hidden="true"></i>
-          </button>
-          <!-- "Export to PDF" (print the page) is hidden; uncomment to bring it back.
-          <button id="btn-export" class="icon-btn" type="button" title="Export to PDF" aria-label="Export to PDF">
-            <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
-          </button>
-          -->
-          <a id="btn-download" class="icon-btn" href="pdf/Brijesh_Soni_Application_Architect_Resume.pdf" download="Brijesh_Soni_Application_Architect_Resume.pdf" title="Download PDF" aria-label="Download PDF">
-            <i class="fa fa-download" aria-hidden="true"></i>
-          </a>
-        </div>
-      </nav>
-
-      
-      <!-- ── Experience ─────────────────────────────── -->
-      <div class="areaBox experience" id="experience">
-        <h3>Experience</h3>
-
-        <div class="experience-list">
-          <strong>Senior Application / Software Architect &amp; Full Stack Engineer</strong>
-          <div class="company-duration">
-            <p>Ranjan Soft</p>
-            <p>March 2017 – Present</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul class="responsibility">
-              <li>Own end-to-end application architecture, technical design, backend development, database optimisation and workflow automation across enterprise applications.</li>
-              <li>Architected microservices and REST API integrations connecting ERP, HR and finance systems, improving cross-platform data consistency by over <strong>30%</strong>.</li>
-              <li>Designed scalable backend services and APIs supporting analytics dashboards, real-time data exchange and business process automation.</li>
-              <li>Refactored performance-intensive data pipelines, reducing response latency by over <strong>40%</strong> and compute costs by <strong>15%</strong>.</li>
-              <li>Designed backend systems capable of handling <strong>twice</strong> the traffic without performance degradation.</li>
-              <li>Implemented CI/CD pipelines, automated testing and containerisation, reducing deployment time by <strong>50%</strong> and release failures by <strong>40%</strong>.</li>
-              <li>Introduced contract testing and observability practices, reducing integration defects by <strong>30%</strong> and improving incident detection time by <strong>45%</strong>.</li>
-              <li>Delivered analytics dashboards, strengthened application security, established engineering standards and mentored engineers across finance, HR, logistics and education projects.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="experience-list">
-          <strong>Deputy Manager &amp; Fullstack Data Engineer</strong>
-          <div class="company-duration">
-            <p>Eduspark International Pvt. Ltd. (Ampersand Group)</p>
-            <p>April 2025 – December 2025</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul class="responsibility">
-              <li>Coordinated engineering teams of up to <strong>15</strong> developers across multiple client projects.</li>
-              <li>Supported technical execution, delivery planning and cross-functional coordination, improving delivery throughput by <strong>25%</strong> and reducing project blockers by <strong>30%</strong>.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="experience-list">
-          <strong>Senior Software Engineer</strong>
-          <div class="company-duration">
-            <p>Direction Software Solution</p>
-            <p>February 2011 – February 2017</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul class="responsibility">
-              <li>Designed and developed enterprise backend applications using Java and Spring Boot.</li>
-              <li>Defined technical architecture, solution blueprints, project scope and implementation milestones.</li>
-              <li>Developed ETL workflows and data processing utilities, improving processing efficiency by <strong>40%</strong>.</li>
-              <li>Modernised legacy applications for cloud and on-premises environments; improved database performance by <strong>35%</strong>.</li>
-              <li>Integrated AI/ML models into reporting modules and applied Architecture-as-Code practices to automate infrastructure definitions.</li>
-              <li>Introduced Agile and DevOps practices, improved deployment frequency by <strong>50%</strong>, and mentored developers on system design and optimisation.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="experience-list">
-          <strong>Technical Developer</strong>
-          <div class="company-duration">
-            <p>Base Information Management Pvt. Ltd.</p>
-            <p>October 2003 – February 2011</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul class="responsibility">
-              <li>Developed enterprise application modules using Java and MySQL with involvement across the software development lifecycle.</li>
-              <li>Supported QA, UAT and production activities, resolved defects and maintained long-term client applications.</li>
-              <li>Supported the team's transition from SVN to Git and maintained technical documentation and internal knowledge resources.</li>
-            </ul>
-          </div>
-        </div>
-      </div><!-- /#experience -->
-
-
-      <!-- ── Projects ───────────────────────────────── -->
-      <div class="areaBox projects" id="projects">
-        <h3>Projects</h3>
-        <!-- Jabra — 2026 -->
-        <div class="experience-list">
-          <strong><a href="https://www.jabra.com/en-in/business/video-conferencing/jabra-scheduler" target="_blank">Jabra</a> – LED Light Implementation </strong>
-          <div class="company-duration">
-            <p>Kotlin · React Native · Jabra Meeting device · Android APK · HTML · CSS · TypeScript</p>
-            <p>Jun - 2026 – Present</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li><strong>The Problem:</strong> On jabra meeting room scheduler, the new feature designed to display LED status based on meeting-room bookings was not functioning correctly. This caused user confusion and reduced productivity, as the same meeting room could be booked by multiple teams for the same time slot.</li>
-              <li><strong>The Solution:</strong> Based on the documentation provided by Jabra, the LED light functionality was implemented using the sample code supplied by the company. The completed implementation was then prepared for sharing with Jabra’s client, Jio Studios.</li>
-              <li><strong>The Impact:</strong> With the LED functionality properly implemented on the device, users can view the meeting room’s availability status from outside the room. This improves visibility and helps prevent multiple teams from booking the same meeting room for the same time slot.</li>
-            </ul>
-          </div>
-        </div>
-        <!-- Cnergee — 2026 -->
-        <div class="experience-list">
-          <strong><a href="https://www.cnergee.com/" target="_blank">Cnergee</a> – Real-Time Multi-Site Energy Monitoring Platform</strong>
-          <div class="company-duration">
-            <p>Python · FastAPI · Apache Kafka · Real-time dashboards · PM2</p>
-            <p>January 2026 – August 2026</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li>Redesigned the backend architecture to address high-volume IoT data ingestion, oversized JSON payloads and missing data.</li>
-              <li>Implemented Kafka-based message processing with broker management, rate limiting, retry handling and failure queue management.</li>
-              <li>Retained failed messages for troubleshooting and root-cause analysis; developed real-time dashboards to expose processed Kafka data.</li>
-              <li>Adopted TOON as a compact alternative to JSON to reduce payload size and token consumption on storage-constrained devices.</li>
-            </ul>
-          </div>
-        </div>
-        <!-- DriverOnHire — 2020–2022 -->
-        <div class="experience-list">
-          <strong><a href="https://www.driveronhire.com/" target="_blank">DriverOnHire</a> – On-Demand Professional Driver Marketplace</strong>
-          <div class="company-duration">
-            <p>Node.js · Express.js · React.js</p>
-            <p>May 2020 – November 2022</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li>Designed and developed a full-stack marketplace for professional driver discovery and booking.</li>
-              <li>Implemented driver availability matching, verified onboarding and real-time booking confirmation.</li>
-              <li>Built decoupled backend services and a responsive React frontend with a mobile-optimised booking workflow, reducing booking friction by <strong>50%</strong>.</li>
-            </ul>
-          </div>
-        </div>
-        <!-- FSSAI — 2019–2020 -->
-        <div class="experience-list">
-          <strong>FSSAI Food Regulatory — Label Binding System</strong>
-          <div class="company-duration">
-            <p>Node.js · Java · Spring boot · Elasticsearch · Bootstrap · HTML · CSS · JavaScript · MySQL</p>
-            <p>Apr - 2019 – Mar - 2020</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li><strong>The Problem:</strong> FSSAI faced challenges in ensuring compliance with regulatory label requirements done the manual way.</li>
-              <li><strong>The Solution:</strong> Developed a digital label binding system that integrates FSSAI regulatory requirements with food product data, automating compliance checks and reducing manual intervention.</li>
-              <li><strong>The Impact:</strong> Streamlined compliance workflows for food manufacturers and enabled regulatory authorities to manage and track labelling obligations efficiently.</li>
-            </ul>
-          </div>
-        </div>
-        <!-- MahaULB — 2018–2020 -->
-        <div class="experience-list">
-          <strong><a href="https://mahaulb.in/MahaULB/index" target="_blank">MahaULB</a> – E-Governance Platform for Maharashtra Urban Local Bodies (ULBs)</strong>
-          <div class="company-duration">
-            <p>Node.js · Java · Spring boot · Elasticsearch · Bootstrap · HTML · CSS · JavaScript · MySQL</p>
-            <p>Apr - 2018 – Mar - 2020</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li><strong>The Problem:</strong> Maharashtra Urban Local Bodies (ULBs) faced challenges in managing and delivering e-governance services to their constituents due to fragmented systems and inefficient processes.</li>
-              <li><strong>The Solution:</strong> Developed a comprehensive e-governance platform that integrates various ULB services, enabling seamless communication and efficient service delivery.</li>
-              <li><strong>The Impact:</strong> Integrated web-based e-governance solution for Maharashtra's Urban Local Bodies, covering property tax management, water billing, grievance redressal, and citizen self-service portals across multiple ULBs.</li>
-            </ul>
-          </div>
-        </div>
-        <!-- MarketPlus — 2017–2026 -->
-        <div class="experience-list">
-          <strong><a href="https://marketplus.ddsfam.uk/" target="_blank">MarketPlus</a> – Multi-Asset Financial Intelligence and Analytics Platform</strong>
-          <div class="company-duration">
-            <p>MySQL · Financial data processing · Analytics · REST API architecture</p>
-            <p>May 2017 – August 2026</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li>Architected a financial intelligence platform aggregating live and historical data across BSE, NSE, Futures and Options, Forex, Commodities, Crypto and global indices.</li>
-              <li>Designed data storage and processing architecture for financial time series.</li>
-              <li>Delivered personalised dashboards, MACD and moving-average charting, algorithmic buy/sell signals and long-term trend analytics.</li>
-              <li>Designed the platform for extension to mobile applications, public APIs and AI-driven forecasting.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Shipment Tracking — 2010–2011 -->
-        <div class="experience-list">
-          <strong><a href="https://www.jeena.com/" target="_blank">Jeena</a> – Shipment Tracking System: Real-Time Maritime Logistics</strong>
-          <div class="company-duration">
-            <p>PostgreSQL · Data pipelines · Cross-platform applications</p>
-            <p>February 2010 – July 2011</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li>Developed a cross-platform shipment tracking application for import and export manifest processing.</li>
-              <li>Designed PostgreSQL-based data pipelines to maintain shipment lifecycle records and implemented role-aware shipment status visibility.</li>
-              <li>Reduced manual status inquiry overhead by <strong>45%</strong>.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Mandatos — 2009–2010 -->
-        <div class="experience-list">
-          <strong>Mandatos – Government Citizen Data Management System</strong>
-          <div class="company-duration">
-            <p>Android · SQLite · Oracle · Data synchronisation</p>
-            <p>March 2009 – August 2010</p>
-          </div>
-          <hr/>
-          <div class="cover">
-            <ul>
-              <li>Delivered an offline-first mobile application for government citizen data management.</li>
-              <li>Designed bidirectional synchronisation between local SQLite databases and central Oracle databases, with data reconciliation and audit traceability.</li>
-              <li>Improved field data collection efficiency by over <strong>60%</strong>.</li>
-            </ul>
-          </div>
-        </div>
-
-      </div><!-- /#projects -->
-
-
-      <!-- ── Professional Skills ────────────────────── -->
-      <div class="areaBox skill" id="skills">
-        <h3>Professional Skills</h3>
-
-        <!-- Technical experience (years) -->
-        <div class="skill-category">
-          <h4>Technical Experience</h4>
-          <hr/>
-          <table class="exp-table">
-            <thead>
-              <tr><th>Technology / Competency</th><th>Experience</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Java (including Java 17+)</td><td>8 years</td></tr>
-              <tr><td>Spring Boot</td><td>8 years</td></tr>
-              <tr><td>Python</td><td>7 years</td></tr>
-              <tr><td>React.js</td><td>3 years</td></tr>
-              <tr><td>Apache Kafka</td><td>1.5 years</td></tr>
-              <tr><td>Enterprise Architecture</td><td>2 years</td></tr>
-              <tr><td>Production Ownership</td><td>6 years</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="skill-category">
-          <h4>Backend Development</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>Java</strong></div>
-            <div class="list"><strong>Spring Boot</strong></div>
-            <div class="list"><strong>Python</strong></div>
-            <div class="list"><strong>FastAPI</strong></div>
-            <div class="list"><strong>Django</strong></div>
-            <div class="list"><strong>Node.js</strong></div>
-            <div class="list"><strong>NestJS</strong></div>
-            <div class="list"><strong>Express.js</strong></div>
-            <div class="list"><strong>REST API development</strong></div>
-            <div class="list"><strong>Microservices</strong></div>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h4>Frontend Development</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>React.js</strong></div>
-            <div class="list"><strong>TypeScript</strong></div>
-            <div class="list"><strong>JavaScript</strong></div>
-            <div class="list"><strong>Responsive UI development</strong></div>
-            <div class="list"><strong>Interactive dashboards</strong></div>
-            <div class="list"><strong>Real-time data visualisation</strong></div>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h4>Architecture and Design</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>Enterprise application architecture</strong></div>
-            <div class="list"><strong>System design</strong></div>
-            <div class="list"><strong>Distributed systems</strong></div>
-            <div class="list"><strong>Event-driven architecture</strong></div>
-            <div class="list"><strong>Integration architecture</strong></div>
-            <div class="list"><strong>Design patterns</strong></div>
-            <div class="list"><strong>Application modernisation</strong></div>
-            <div class="list"><strong>Scalability and performance optimisation</strong></div>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h4>Messaging and Integration</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>Apache Kafka</strong></div>
-            <div class="list"><strong>Producers</strong></div>
-            <div class="list"><strong>Consumers</strong></div>
-            <div class="list"><strong>Topics</strong></div>
-            <div class="list"><strong>Partitions</strong></div>
-            <div class="list"><strong>Consumer groups</strong></div>
-            <div class="list"><strong>Event-driven integration</strong></div>
-            <div class="list"><strong>Data exchange pipelines</strong></div>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h4>AI and LLM</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>RAG pipelines</strong></div>
-            <div class="list"><strong>ChromaDB</strong></div>
-            <div class="list"><strong>Ollama</strong></div>
-            <div class="list"><strong>Local LLM deployment</strong></div>
-            <div class="list"><strong>AI/ML model integration</strong></div>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h4>Databases and Data Engineering</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>PostgreSQL</strong></div>
-            <div class="list"><strong>MySQL</strong></div>
-            <div class="list"><strong>MongoDB</strong></div>
-            <div class="list"><strong>Oracle</strong></div>
-            <div class="list"><strong>SQLite</strong></div>
-            <div class="list"><strong>Redis</strong></div>
-            <div class="list"><strong>Schema design</strong></div>
-            <div class="list"><strong>Indexing</strong></div>
-            <div class="list"><strong>Query optimisation</strong></div>
-            <div class="list"><strong>ETL</strong></div>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h4>DevOps and Infrastructure</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>GitLab CI/CD</strong></div>
-            <div class="list"><strong>Docker</strong></div>
-            <div class="list"><strong>Podman</strong></div>
-            <div class="list"><strong>Kubernetes</strong></div>
-            <div class="list"><strong>Deployment management</strong></div>
-            <div class="list"><strong>Release management</strong></div>
-            <div class="list"><strong>Production support</strong></div>
-            <div class="list"><strong>Monitoring, logging and observability</strong></div>
-          </div>
-        </div>
-
-        <div class="skill-category">
-          <h4>Engineering Practices</h4>
-          <hr/>
-          <div class="grid-container">
-            <div class="list"><strong>Technical leadership</strong></div>
-            <div class="list"><strong>Code reviews</strong></div>
-            <div class="list"><strong>Engineering governance</strong></div>
-            <div class="list"><strong>Security best practices</strong></div>
-            <div class="list"><strong>Agile methodologies</strong></div>
-            <div class="list"><strong>Mentoring</strong></div>
-            <div class="list"><strong>Stakeholder management</strong></div>
-          </div>
-        </div>
-
-        <!-- Professional strengths -->
-        <div class="skill-category">
-          <h4>Professional Strengths</h4>
-          <hr/>
-          <p class="strengths">Hands-on architecture and implementation, technical ownership, microservices and distributed application development, real-time data integration, production troubleshooting, performance optimisation, engineering governance and stakeholder collaboration.</p>
-        </div>
-
-      </div><!-- /#skills -->
-
-    </div><!-- /.side_Right -->
+    </div>
   </section>
-</div><!-- /.shadowBox -->
 
-<!-- Back to Top Button -->
-<button id="back-to-top" title="Back to top" aria-label="Back to top">
-  <i class="fa fa-chevron-up"></i>
+
+  <!-- ══════════════════════════════════════════════════════════
+       EXPERIENCE (company tabs)
+       ══════════════════════════════════════════════════════════ -->
+  <section id="experience" class="section">
+    <div class="container narrow">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="card exp-card">
+        <div class="exp-tabs" role="tablist" aria-label="Employers">
+          <button class="exp-tab" type="button" role="tab" id="tab-ranjansoft" aria-controls="exp-ranjansoft" aria-selected="true">Ranjan Soft</button>
+          <button class="exp-tab" type="button" role="tab" id="tab-eduspark" aria-controls="exp-eduspark" aria-selected="false" tabindex="-1">Eduspark</button>
+          <button class="exp-tab" type="button" role="tab" id="tab-direction" aria-controls="exp-direction" aria-selected="false" tabindex="-1">Direction Software</button>
+          <button class="exp-tab" type="button" role="tab" id="tab-base" aria-controls="exp-base" aria-selected="false" tabindex="-1">Base Information</button>
+        </div>
+
+        <div class="exp-panel" role="tabpanel" id="exp-ranjansoft" aria-labelledby="tab-ranjansoft">
+          <div class="exp-head">
+            <h3>Senior Application / Software Architect &amp; Full Stack Engineer <span class="exp-company">– <a href="https://ibrijeshsoni.github.io/ranjansoft/" target="_blank" rel="noopener">Ranjan Soft</a></span></h3>
+            <span class="exp-date">March 2017 – Present</span>
+          </div>
+          <ul>
+            <li>Own end-to-end application architecture, technical design, backend development, database optimisation and workflow automation across enterprise applications.</li>
+            <li>Architected microservices and REST API integrations connecting ERP, HR and finance systems, improving cross-platform data consistency by over <strong>30%</strong>.</li>
+            <li>Designed scalable backend services and APIs supporting analytics dashboards, real-time data exchange and business process automation.</li>
+            <li>Refactored performance-intensive data pipelines, reducing response latency by over <strong>40%</strong> and compute costs by <strong>15%</strong>.</li>
+            <li>Designed backend systems capable of handling <strong>twice</strong> the traffic without performance degradation.</li>
+            <li>Implemented CI/CD pipelines, automated testing and containerisation, reducing deployment time by <strong>50%</strong> and release failures by <strong>40%</strong>.</li>
+            <li>Introduced contract testing and observability practices, reducing integration defects by <strong>30%</strong> and improving incident detection time by <strong>45%</strong>.</li>
+            <li>Delivered analytics dashboards, strengthened application security, established engineering standards and mentored engineers across finance, HR, logistics and education projects.</li>
+          </ul>
+        </div>
+
+        <div class="exp-panel" role="tabpanel" id="exp-eduspark" aria-labelledby="tab-eduspark">
+          <div class="exp-head">
+            <h3>Deputy Manager &amp; Fullstack Data Engineer <span class="exp-company">– Eduspark International Pvt. Ltd. (Ampersand Group)</span></h3>
+            <span class="exp-date">April 2025 – December 2025</span>
+          </div>
+          <ul>
+            <li>Coordinated engineering teams of up to <strong>15</strong> developers across multiple client projects.</li>
+            <li>Supported technical execution, delivery planning and cross-functional coordination, improving delivery throughput by <strong>25%</strong> and reducing project blockers by <strong>30%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="exp-panel" role="tabpanel" id="exp-direction" aria-labelledby="tab-direction">
+          <div class="exp-head">
+            <h3>Senior Software Engineer <span class="exp-company">– Direction Software Solution</span></h3>
+            <span class="exp-date">February 2011 – February 2017</span>
+          </div>
+          <ul>
+            <li>Designed and developed enterprise backend applications using Java and Spring Boot.</li>
+            <li>Defined technical architecture, solution blueprints, project scope and implementation milestones.</li>
+            <li>Developed ETL workflows and data processing utilities, improving processing efficiency by <strong>40%</strong>.</li>
+            <li>Modernised legacy applications for cloud and on-premises environments; improved database performance by <strong>35%</strong>.</li>
+            <li>Integrated AI/ML models into reporting modules and applied Architecture-as-Code practices to automate infrastructure definitions.</li>
+            <li>Introduced Agile and DevOps practices, improved deployment frequency by <strong>50%</strong>, and mentored developers on system design and optimisation.</li>
+          </ul>
+        </div>
+
+        <div class="exp-panel" role="tabpanel" id="exp-base" aria-labelledby="tab-base">
+          <div class="exp-head">
+            <h3>Technical Developer <span class="exp-company">– Base Information Management Pvt. Ltd.</span></h3>
+            <span class="exp-date">October 2003 – February 2011</span>
+          </div>
+          <ul>
+            <li>Developed enterprise application modules using Java and MySQL with involvement across the software development lifecycle.</li>
+            <li>Supported QA, UAT and production activities, resolved defects and maintained long-term client applications.</li>
+            <li>Supported the team's transition from SVN to Git and maintained technical documentation and internal knowledge resources.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       PROJECTS (cards)
+       ══════════════════════════════════════════════════════════ -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-lightbulb-o" aria-hidden="true"></i><span>Jun 2026 – Present</span></div>
+          <div class="project-body">
+            <div class="tags"><span>Kotlin</span><span>React Native</span><span>Android</span><span>TypeScript</span></div>
+            <h3>Jabra – LED Light Implementation</h3>
+            <p>Implemented the LED status feature on Jabra meeting-room devices so people can see from outside whether a room is booked, preventing double bookings.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li><strong>The Problem:</strong> On jabra meeting room scheduler, the new feature designed to display LED status based on meeting-room bookings was not functioning correctly. This caused user confusion and reduced productivity, as the same meeting room could be booked by multiple teams for the same time slot.</li>
+                <li><strong>The Solution:</strong> Based on the documentation provided by Jabra, the LED light functionality was implemented using the sample code supplied by the company. The completed implementation was then prepared for sharing with Jabra’s client, Jio Studios.</li>
+                <li><strong>The Impact:</strong> With the LED functionality properly implemented on the device, users can view the meeting room’s availability status from outside the room. This improves visibility and helps prevent multiple teams from booking the same meeting room for the same time slot.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Jabra Meeting device · HTML · CSS</span>
+            <a class="btn btn-small" href="https://www.jabra.com/en-in/business/video-conferencing/jabra-scheduler" target="_blank" rel="noopener">Visit</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-bolt" aria-hidden="true"></i><span>Jan 2026 – Aug 2026</span></div>
+          <div class="project-body">
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>Apache Kafka</span><span>PM2</span></div>
+            <h3>Cnergee – Real-Time Multi-Site Energy Monitoring Platform</h3>
+            <p>Redesigned the backend for high-volume IoT data ingestion with Kafka-based processing and real-time dashboards.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li>Redesigned the backend architecture to address high-volume IoT data ingestion, oversized JSON payloads and missing data.</li>
+                <li>Implemented Kafka-based message processing with broker management, rate limiting, retry handling and failure queue management.</li>
+                <li>Retained failed messages for troubleshooting and root-cause analysis; developed real-time dashboards to expose processed Kafka data.</li>
+                <li>Adopted TOON as a compact alternative to JSON to reduce payload size and token consumption on storage-constrained devices.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Real-time dashboards</span>
+            <a class="btn btn-small" href="https://www.cnergee.com/" target="_blank" rel="noopener">Visit</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-car" aria-hidden="true"></i><span>May 2020 – Nov 2022</span></div>
+          <div class="project-body">
+            <div class="tags"><span>Node.js</span><span>Express.js</span><span>React.js</span></div>
+            <h3>DriverOnHire – On-Demand Professional Driver Marketplace</h3>
+            <p>Full-stack marketplace for finding and booking professional drivers, with a mobile-optimised booking flow that cut booking friction by <strong>50%</strong>.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li>Designed and developed a full-stack marketplace for professional driver discovery and booking.</li>
+                <li>Implemented driver availability matching, verified onboarding and real-time booking confirmation.</li>
+                <li>Built decoupled backend services and a responsive React frontend with a mobile-optimised booking workflow, reducing booking friction by <strong>50%</strong>.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Marketplace</span>
+            <a class="btn btn-small" href="https://www.driveronhire.com/" target="_blank" rel="noopener">Visit</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-tags" aria-hidden="true"></i><span>Apr 2019 – Mar 2020</span></div>
+          <div class="project-body">
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>Node.js</span><span>Elasticsearch</span><span>MySQL</span></div>
+            <h3>FSSAI Food Regulatory — Label Binding System</h3>
+            <p>Digital label binding system that automates compliance checks of food labels against FSSAI regulatory requirements.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li><strong>The Problem:</strong> FSSAI faced challenges in ensuring compliance with regulatory label requirements done the manual way.</li>
+                <li><strong>The Solution:</strong> Developed a digital label binding system that integrates FSSAI regulatory requirements with food product data, automating compliance checks and reducing manual intervention.</li>
+                <li><strong>The Impact:</strong> Streamlined compliance workflows for food manufacturers and enabled regulatory authorities to manage and track labelling obligations efficiently.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Bootstrap · HTML · CSS · JavaScript</span>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-university" aria-hidden="true"></i><span>Apr 2018 – Mar 2020</span></div>
+          <div class="project-body">
+            <div class="tags"><span>Java</span><span>Spring Boot</span><span>Node.js</span><span>Elasticsearch</span><span>MySQL</span></div>
+            <h3>MahaULB – E-Governance Platform for Maharashtra Urban Local Bodies</h3>
+            <p>Integrated e-governance platform covering property tax, water billing, grievance redressal and citizen self-service across multiple ULBs.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li><strong>The Problem:</strong> Maharashtra Urban Local Bodies (ULBs) faced challenges in managing and delivering e-governance services to their constituents due to fragmented systems and inefficient processes.</li>
+                <li><strong>The Solution:</strong> Developed a comprehensive e-governance platform that integrates various ULB services, enabling seamless communication and efficient service delivery.</li>
+                <li><strong>The Impact:</strong> Integrated web-based e-governance solution for Maharashtra's Urban Local Bodies, covering property tax management, water billing, grievance redressal, and citizen self-service portals across multiple ULBs.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Bootstrap · HTML · CSS · JavaScript</span>
+            <a class="btn btn-small" href="https://mahaulb.in/MahaULB/index" target="_blank" rel="noopener">Visit</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-line-chart" aria-hidden="true"></i><span>May 2017 – Aug 2026</span></div>
+          <div class="project-body">
+            <div class="tags"><span>MySQL</span><span>REST APIs</span><span>Analytics</span></div>
+            <h3>MarketPlus – Multi-Asset Financial Intelligence and Analytics Platform</h3>
+            <p>Financial intelligence platform aggregating live and historical data across BSE, NSE, F&amp;O, Forex, Commodities, Crypto and global indices.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li>Architected a financial intelligence platform aggregating live and historical data across BSE, NSE, Futures and Options, Forex, Commodities, Crypto and global indices.</li>
+                <li>Designed data storage and processing architecture for financial time series.</li>
+                <li>Delivered personalised dashboards, MACD and moving-average charting, algorithmic buy/sell signals and long-term trend analytics.</li>
+                <li>Designed the platform for extension to mobile applications, public APIs and AI-driven forecasting.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Financial data processing</span>
+            <a class="btn btn-small" href="https://marketplus.ddsfam.uk/" target="_blank" rel="noopener">Visit</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-ship" aria-hidden="true"></i><span>Feb 2010 – Jul 2011</span></div>
+          <div class="project-body">
+            <div class="tags"><span>PostgreSQL</span><span>Data pipelines</span><span>Cross-platform</span></div>
+            <h3>Jeena – Shipment Tracking System: Real-Time Maritime Logistics</h3>
+            <p>Cross-platform shipment tracking for import and export manifests that cut manual status enquiries by <strong>45%</strong>.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li>Developed a cross-platform shipment tracking application for import and export manifest processing.</li>
+                <li>Designed PostgreSQL-based data pipelines to maintain shipment lifecycle records and implemented role-aware shipment status visibility.</li>
+                <li>Reduced manual status inquiry overhead by <strong>45%</strong>.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Logistics</span>
+            <a class="btn btn-small" href="https://www.jeena.com/" target="_blank" rel="noopener">Visit</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-cover"><i class="fa fa-mobile" aria-hidden="true"></i><span>Mar 2009 – Aug 2010</span></div>
+          <div class="project-body">
+            <div class="tags"><span>Android</span><span>SQLite</span><span>Oracle</span></div>
+            <h3>Mandatos – Government Citizen Data Management System</h3>
+            <p>Offline-first mobile app for government citizen data, syncing SQLite with central Oracle; field data collection over <strong>60%</strong> faster.</p>
+            <details>
+              <summary>More details</summary>
+              <ul>
+                <li>Delivered an offline-first mobile application for government citizen data management.</li>
+                <li>Designed bidirectional synchronisation between local SQLite databases and central Oracle databases, with data reconciliation and audit traceability.</li>
+                <li>Improved field data collection efficiency by over <strong>60%</strong>.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="project-foot">
+            <span class="tech-line">Data synchronisation</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       SKILLS
+       ══════════════════════════════════════════════════════════ -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">Professional Skills</h2>
+
+      <div class="card years-card">
+        <h3>Technical Experience</h3>
+        <ul class="years-list">
+          <li><span>Java (including Java 17+)</span><span class="bar"><i style="--w:100%"></i></span><span class="yrs">8 years</span></li>
+          <li><span>Spring Boot</span><span class="bar"><i style="--w:100%"></i></span><span class="yrs">8 years</span></li>
+          <li><span>Python</span><span class="bar"><i style="--w:87.5%"></i></span><span class="yrs">7 years</span></li>
+          <li><span>Production Ownership</span><span class="bar"><i style="--w:75%"></i></span><span class="yrs">6 years</span></li>
+          <li><span>React.js</span><span class="bar"><i style="--w:37.5%"></i></span><span class="yrs">3 years</span></li>
+          <li><span>Enterprise Architecture</span><span class="bar"><i style="--w:25%"></i></span><span class="yrs">2 years</span></li>
+          <li><span>Apache Kafka</span><span class="bar"><i style="--w:18.75%"></i></span><span class="yrs">1.5 years</span></li>
+        </ul>
+      </div>
+
+      <div class="skill-grid">
+        <div class="card skill-card">
+          <h3><i class="fa fa-server" aria-hidden="true"></i> Backend Development</h3>
+          <div class="chips"><span>Java</span><span>Spring Boot</span><span>Python</span><span>FastAPI</span><span>Django</span><span>Node.js</span><span>NestJS</span><span>Express.js</span><span>REST API development</span><span>Microservices</span></div>
+        </div>
+        <div class="card skill-card">
+          <h3><i class="fa fa-desktop" aria-hidden="true"></i> Frontend Development</h3>
+          <div class="chips"><span>React.js</span><span>TypeScript</span><span>JavaScript</span><span>Responsive UI development</span><span>Interactive dashboards</span><span>Real-time data visualisation</span></div>
+        </div>
+        <div class="card skill-card">
+          <h3><i class="fa fa-sitemap" aria-hidden="true"></i> Architecture and Design</h3>
+          <div class="chips"><span>Enterprise application architecture</span><span>System design</span><span>Distributed systems</span><span>Event-driven architecture</span><span>Integration architecture</span><span>Design patterns</span><span>Application modernisation</span><span>Scalability and performance optimisation</span></div>
+        </div>
+        <div class="card skill-card">
+          <h3><i class="fa fa-exchange" aria-hidden="true"></i> Messaging and Integration</h3>
+          <div class="chips"><span>Apache Kafka</span><span>Producers</span><span>Consumers</span><span>Topics</span><span>Partitions</span><span>Consumer groups</span><span>Event-driven integration</span><span>Data exchange pipelines</span></div>
+        </div>
+        <div class="card skill-card">
+          <h3><i class="fa fa-magic" aria-hidden="true"></i> AI and LLM</h3>
+          <div class="chips"><span>RAG pipelines</span><span>ChromaDB</span><span>Ollama</span><span>Local LLM deployment</span><span>AI/ML model integration</span></div>
+        </div>
+        <div class="card skill-card">
+          <h3><i class="fa fa-database" aria-hidden="true"></i> Databases and Data Engineering</h3>
+          <div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Oracle</span><span>SQLite</span><span>Redis</span><span>Schema design</span><span>Indexing</span><span>Query optimisation</span><span>ETL</span></div>
+        </div>
+        <div class="card skill-card">
+          <h3><i class="fa fa-cogs" aria-hidden="true"></i> DevOps and Infrastructure</h3>
+          <div class="chips"><span>GitLab CI/CD</span><span>Docker</span><span>Podman</span><span>Kubernetes</span><span>Deployment management</span><span>Release management</span><span>Production support</span><span>Monitoring, logging and observability</span></div>
+        </div>
+        <div class="card skill-card">
+          <h3><i class="fa fa-users" aria-hidden="true"></i> Engineering Practices</h3>
+          <div class="chips"><span>Technical leadership</span><span>Code reviews</span><span>Engineering governance</span><span>Security best practices</span><span>Agile methodologies</span><span>Mentoring</span><span>Stakeholder management</span></div>
+        </div>
+      </div>
+
+      <div class="card strengths-card">
+        <h3>Professional Strengths</h3>
+        <p>Hands-on architecture and implementation, technical ownership, microservices and distributed application development, real-time data integration, production troubleshooting, performance optimisation, engineering governance and stakeholder collaboration.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       EDUCATION
+       ══════════════════════════════════════════════════════════ -->
+  <section id="education" class="section">
+    <div class="container narrow">
+      <h2 class="section-title">Education</h2>
+
+      <div class="card edu-card">
+        <div class="edu-head"><h3>Bachelor of Science in Computer Science</h3><span class="edu-date">Started 2003</span></div>
+        <p class="edu-school">Mahatma Gandhi Kashi Vidyapith, Varanasi</p>
+      </div>
+      <div class="card edu-card">
+        <div class="edu-head"><h3>Higher Secondary Certificate</h3><span class="edu-date">1998 – 2000</span></div>
+        <p class="edu-school">Uttar Pradesh State Board</p>
+      </div>
+      <div class="card edu-card">
+        <div class="edu-head"><h3>SSC in Design</h3><span class="edu-date">1988 – 1998</span></div>
+        <p class="edu-school">Maharashtra State Board</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════
+       CONTACT
+       ══════════════════════════════════════════════════════════ -->
+  <section id="contact" class="section contact">
+    <div class="container narrow">
+      <h2 class="section-title">Get in Touch</h2>
+      <p>I'm open to architecture and senior engineering roles, consulting and interesting projects. Whether you have a question or just want to say hi, I'll get back to you.</p>
+      <a class="btn btn-outline" href="mailto:ibrijeshsoni@gmail.com">Mail me</a>
+      <ul class="contact-list">
+        <li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:ibrijeshsoni@gmail.com">ibrijeshsoni@gmail.com</a></li>
+        <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:+919819855471">+91 98198 55471</a></li>
+        <li><i class="fa fa-map-marker" aria-hidden="true"></i>Mumbai, India</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-social">
+    <a href="https://linkedin.com/in/ibrijeshsoni0810/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+    <a href="https://github.com/ibrijeshsoni" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github-square" aria-hidden="true"></i></a>
+    <a href="mailto:ibrijeshsoni@gmail.com" aria-label="Email"><i class="fa fa-envelope-square" aria-hidden="true"></i></a>
+  </div>
+  <p>© 2026 Brijesh Soni · <a href="https://ibrijeshsoni.github.io/ranjansoft/" target="_blank" rel="noopener">RanjanSoft</a> (Founder)</p>
+  <p class="credit">Design inspired by <a href="https://github.com/gurusabarish/hugo-profile" target="_blank" rel="noopener">Hugo Profile</a> (MIT licence)</p>
+</footer>
+
+<button id="back-to-top" type="button" title="Back to top" aria-label="Back to top">
+  <i class="fa fa-chevron-up" aria-hidden="true"></i>
 </button>
 
-<!-- Resume Script -->
-<script src="resume-script.js?v=8"></script>
+<script src="resume-script.js?v=9"></script>
 </body>
 </html>

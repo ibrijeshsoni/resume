@@ -1,27 +1,29 @@
 /**
- * resume-script.js
+ * resume-script.js — vanilla JS, no dependencies.
  *
- * Features:
- *  1. TAB SWITCHING  — nav clicks show one section at a time
- *  2. EXPORT PDF     — temporarily reveals ALL tabs, captures live layout,
- *                      then restores the previously active tab
- *  3. THEME SWITCHER — icon button cycles 6 colour themes, persisted in localStorage
- *  4. DARK / LIGHT   — mode toggle, persisted in localStorage
- *  5. BACK TO TOP    — appears after scrolling 300 px
+ *  1. THEME      — brush button cycles 6 accent colours (localStorage resume_theme).
+ *                  Locked to Slate, with the button hidden, on
+ *                  https://ibrijeshsoni.github.io/resume/
+ *  2. MODE       — dark/light toggle (localStorage resume_mode)
+ *  3. NAV        — mobile menu, highlight of the section in view, header shadow
+ *  4. EXPERIENCE — company tabs (click or arrow keys)
+ *  5. REVEAL     — sections fade in as they scroll into view
+ *  6. PRINT      — opens every project's details and every tab before printing
+ *  7. BACK TO TOP
  */
 
 (function () {
   'use strict';
 
-  /* ── Constants ────────────────────────────────────── */
   const ROOT = document.documentElement;
   const THEMES = ['navy', 'forest', 'crimson', 'slate', 'amber', 'violet'];
-  const TAB_IDS = ['experience', 'projects', 'skills'];
   const LS_THEME = 'resume_theme';
   const LS_MODE = 'resume_mode';
-  const LS_TAB = 'resume_tab';
 
-  /* ── Theme lock on the GitHub Pages copy ───────────
+  /* Lets CSS hide things that only make sense with JS (tabs, fade-in) */
+  ROOT.classList.add('js');
+
+  /* ── Theme lock on the GitHub Pages copy ─────────────
      At https://ibrijeshsoni.github.io/resume/ the colour is always
      Slate and the Theme button is hidden. Dark/light mode still works.
      Other addresses (brijeshsoni.com, local preview) are unaffected. */
@@ -29,9 +31,6 @@
     location.hostname === 'ibrijeshsoni.github.io' &&
     /^\/resume(\/|$)/.test(location.pathname);
   if (THEME_LOCKED) ROOT.setAttribute('data-theme-locked', '');
-
-  /* ── Track active tab ─────────────────────────────── */
-  let activeTab = localStorage.getItem(LS_TAB) || 'experience';
 
   /* ── Apply theme & mode before first paint ─────────── */
   const savedTheme = THEME_LOCKED ? 'slate' : (localStorage.getItem(LS_THEME) || 'navy');
@@ -41,29 +40,11 @@
   applyTheme(savedTheme);
   applyMode(savedMode);
 
-  /* ── DOM ready ──────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', function () {
-
     syncThemeButton(savedTheme);
     syncModeButton(savedMode);
 
-    /* ── 1. TAB SWITCHING ───────────────────────────── */
-    const navLinks = document.querySelectorAll('.page-nav a[data-tab]');
-
-    /* Initialise tabs — show saved/default, hide others */
-    activateTab(activeTab, false); // false = no animation on load
-
-    navLinks.forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        e.preventDefault(); // prevent anchor scroll jump
-        const tab = link.getAttribute('data-tab');
-        if (tab === activeTab) return; // already active
-        activateTab(tab, true);
-        localStorage.setItem(LS_TAB, tab);
-      });
-    });
-
-    /* ── 2. THEME BUTTON (each click = next theme) ──── */
+    /* ── 1. THEME BUTTON (each click = next theme) ──── */
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn && !THEME_LOCKED) {
       themeBtn.addEventListener('click', function () {
@@ -75,7 +56,7 @@
       });
     }
 
-    /* ── 3. MODE TOGGLE ─────────────────────────────── */
+    /* ── 2. MODE TOGGLE ─────────────────────────────── */
     const modeBtn = document.getElementById('mode-toggle');
     if (modeBtn) {
       modeBtn.addEventListener('click', function () {
@@ -86,92 +67,122 @@
       });
     }
 
-    /* ── 4. EXPORT BUTTON ───────────────────────────── */
-    const exportBtn = document.getElementById('btn-export');
-    if (exportBtn) exportBtn.addEventListener('click', exportPDF);
+    /* ── 3. NAVIGATION ──────────────────────────────── */
+    const header = document.getElementById('site-header');
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
 
-    /* ── 5. BACK TO TOP ─────────────────────────────── */
-    const scrollEl = document.querySelector('.side_Right') || window;
+    function closeMenu() {
+      if (!navMenu || !navToggle) return;
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', function () {
+        const open = navMenu.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+      navMenu.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMenu();
+      });
+    }
+
+    /* Highlight the nav link of the section currently in view */
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    /* The hero has no nav link, so while it is in view no link is highlighted */
+    const sections = ['#hero'].concat(navLinks.map(function (a) { return a.getAttribute('href'); }))
+      .map(function (sel) { return document.querySelector(sel); })
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach(function (s) { spy.observe(s); });
+    }
+
+    /* ── 4. EXPERIENCE TABS ─────────────────────────── */
+    const tabs = Array.from(document.querySelectorAll('.exp-tab'));
+
+    function selectTab(tab, focus) {
+      tabs.forEach(function (t) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+
+    if (tabs.length) {
+      selectTab(tabs.find(function (t) { return t.getAttribute('aria-selected') === 'true'; }) || tabs[0], false);
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { selectTab(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+          let j = null;
+          if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') j = 0;
+          if (e.key === 'End') j = tabs.length - 1;
+          if (j !== null) { e.preventDefault(); selectTab(tabs[j], true); }
+        });
+      });
+    }
+
+    /* ── 5. REVEAL ON SCROLL ────────────────────────── */
+    const revealEls = document.querySelectorAll('.section-title, .card, .about-badge, .about-text');
+    if ('IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(function (el) { el.classList.add('reveal'); reveal.observe(el); });
+    }
+
+    /* ── 6. PRINT: show everything ──────────────────── */
+    let openedForPrint = [];
+    window.addEventListener('beforeprint', function () {
+      openedForPrint = Array.from(document.querySelectorAll('details:not([open])'));
+      openedForPrint.forEach(function (d) { d.open = true; });
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    });
+    window.addEventListener('afterprint', function () {
+      openedForPrint.forEach(function (d) { d.open = false; });
+      openedForPrint = [];
+    });
+
+    /* ── 7. HEADER SHADOW + BACK TO TOP ─────────────── */
     const topBtn = document.getElementById('back-to-top');
-
-    scrollEl.addEventListener('scroll', function () {
-      if (!topBtn) return;
-      const top = scrollEl === window ? window.scrollY : scrollEl.scrollTop;
-      topBtn.classList.toggle('visible', top > 300);
-    }, { passive: true });
+    function onScroll() {
+      const y = window.scrollY;
+      if (header) header.classList.toggle('scrolled', y > 10);
+      if (topBtn) topBtn.classList.toggle('visible', y > 400);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     if (topBtn) {
       topBtn.addEventListener('click', function () {
-        (scrollEl === window ? window : scrollEl)
-          .scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
   });
-
-  /* ============================================================
-     TAB LOGIC
-  ============================================================ */
-
-  /**
-   * activateTab(tabId, animate)
-   * Shows the panel matching tabId, hides all others,
-   * and marks the matching nav link as active.
-   */
-  function activateTab(tabId, animate) {
-    if (!TAB_IDS.includes(tabId)) tabId = 'experience';
-    activeTab = tabId;
-
-    TAB_IDS.forEach(function (id) {
-      const panel = document.getElementById(id);
-      if (!panel) return;
-
-      if (id === tabId) {
-        panel.classList.remove('tab-hidden');
-        if (animate) {
-          /* Re-trigger animation by toggling the class */
-          panel.classList.remove('tab-visible');
-          void panel.offsetWidth; // force reflow
-          panel.classList.add('tab-visible');
-        } else {
-          panel.classList.add('tab-visible');
-        }
-      } else {
-        panel.classList.remove('tab-visible');
-        panel.classList.add('tab-hidden');
-      }
-    });
-
-    /* Update nav link active states */
-    document.querySelectorAll('.page-nav a[data-tab]').forEach(function (link) {
-      link.classList.toggle('nav-active', link.getAttribute('data-tab') === tabId);
-    });
-  }
-
-  /* ============================================================
-     EXPORT PDF  (the "Export to PDF" button)
-     Opens the browser's print dialog ("Save as PDF") for the page
-     itself, with every tab shown. The print CSS (@page margin: 0)
-     keeps the browser's header/footer (title, date, URL/IP) off
-     the pages.
-     The prepared PDF file is downloaded by the separate
-     "Download PDF" link (#btn-download) in index.html.
-  ============================================================ */
-  window.exportPDF = function () {
-    const originalTitle = document.title;
-    const tabToRestore = activeTab;
-
-    function restore() {
-      window.removeEventListener('afterprint', restore);
-      document.body.classList.remove('pdf-export-mode');
-      document.title = originalTitle;
-      activateTab(tabToRestore, false);
-    }
-
-    document.body.classList.add('pdf-export-mode'); // shows every tab
-    document.title = 'Brijesh_Soni_Resume';         // suggested file name
-    window.addEventListener('afterprint', restore);
-    window.print();
-  };
 
   /* ============================================================
      HELPERS
@@ -206,8 +217,7 @@
     btn.setAttribute('aria-label', text);
   }
 
-
-  // Disable Right Click
-  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  // Disable right click (kept from the previous design)
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
 })();
